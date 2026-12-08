@@ -15,6 +15,12 @@
 - Nav links anchor to homepage sections; other CTAs are href="#" placeholders until pages exist.
 ## Next: Stage 4 Opportunities Board, then 5–9 per PRD.
 
+## Leadership redesign (spotlight carousel)
+- Central people data: lib/leadership.ts (LEADERSHIP = Hisham/Luqman/Diyana; CORE_TEAM = Naja/Amna/Shaana/Razi/Anas).
+- About: LeadershipSection (SpotlightCarousel) + CoreTeamSection. Homepage: compact HomepageLeadershipPreview (leaders only, links to /about#leadership).
+- Carousel: active frame genuinely resizes (width 550ms); portraits use object-fit cover and re-crop; neighbours shingle; arrows, dots, keyboard (←/→/Home/End) and swipe; reduced-motion aware. No autoplay.
+- Portraits remain illustrated placeholders (public/team/README.md explains photo drop-in); biographies are role-based placeholders.
+
 ## Phase update (multi-page build)
 - Routes: / /about /programmes(+[slug]) /opportunities(+[slug]) /events(+[slug]) /fields(+[slug]) /partner /join /contact /privacy /terms. Layout owns MorphNavbar + Footer.
 - Data: lib/site.ts (menu, programmes, events, fields, 12 DEMO opportunities). lib/data.ts still feeds homepage sections (merge later).

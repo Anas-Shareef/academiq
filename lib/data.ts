@@ -1,15 +1,5 @@
 // ALL CONTENT BELOW IS DEMO/PLACEHOLDER unless marked verified. Replace here — no JSX edits needed.
-export type Profile = { id: string; name: string; role: string; bio: string; variant: number; photo?: string };
-// To use a real photo: put it in /public/team/ and set photo: "/team/founder.jpg"
-export const founder: Profile = { id: "founder", name: "Founder Name", role: "Founder", variant: 0, bio: "Placeholder: a short line on the founder's background, the idea behind AcademIQ and the community they want to build." };
-export const cofounders: Profile[] = [
-  { id: "co1", name: "Co-founder Name 01", role: "Co-founder", variant: 1, bio: "Placeholder: focus area and contribution to AcademIQ's programmes." },
-  { id: "co2", name: "Co-founder Name 02", role: "Co-founder", variant: 2, bio: "Placeholder: focus area and contribution to AcademIQ's partnerships." },
-];
-export const coreTeam: Profile[] = [
-  { id: "design", name: "Designer Name", role: "Graphic Designer", variant: 3, bio: "Placeholder: shapes AcademIQ's visual identity and publications." },
-  { id: "dev", name: "Developer Name", role: "Website Developer", variant: 4, bio: "Placeholder: builds and maintains the AcademIQ platform." },
-];
+// People/leadership data now lives in one place: lib/leadership.ts.
 // Verified from the brief: origin July 2025, 8 areas of interest, 3 programme tracks. No audience numbers invented.
 export const stats = [
   { v: "Jul 2025", l: "Where AcademIQ began" }, { v: "8", l: "Areas of interest" },

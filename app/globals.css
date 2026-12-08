@@ -17,3 +17,109 @@
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 .wrap { @apply mx-auto max-w-[1320px] px-5 md:px-8; }
 .h2 { @apply font-display text-[clamp(2rem,4.4vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em]; }
+
+/* Spotlight carousel: the active frame genuinely changes width; the portrait
+   uses object-fit: cover so it re-composes inside the new frame (never scaled). */
+.spotlight {
+  --spotlight-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spotlight-active: clamp(19rem, 42vw, 35rem);
+  --spotlight-side: clamp(4.5rem, 12vw, 11rem);
+  --spotlight-overlap: 1.125rem;
+  --spotlight-offset: calc(
+    (var(--spotlight-active) + var(--spotlight-side)) / 2 - var(--spotlight-overlap)
+  );
+  position: relative;
+}
+.spotlight-stage {
+  position: relative;
+  margin-inline: auto;
+  height: clamp(26.25rem, 50vw, 41.25rem);
+  max-width: 70rem;
+  touch-action: pan-y;
+  user-select: none;
+}
+.spotlight-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--spotlight-side);
+  height: 100%;
+  transform: translate(-50%, -50%)
+    translateX(calc(var(--slot, 0) * var(--spotlight-offset)));
+  z-index: 10;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(8, 21, 43, 0.1);
+  border-radius: 26px;
+  background: #dcebfa;
+  opacity: 0.82;
+  cursor: pointer;
+  transition:
+    width 550ms var(--spotlight-ease),
+    transform 500ms var(--spotlight-ease),
+    opacity 400ms var(--spotlight-ease),
+    box-shadow 400ms var(--spotlight-ease),
+    border-color 400ms var(--spotlight-ease);
+}
+.spotlight-card.is-active {
+  width: var(--spotlight-active);
+  z-index: 20;
+  opacity: 1;
+  cursor: default;
+  border-color: rgba(8, 21, 43, 0.14);
+  box-shadow: 0 36px 80px -36px rgba(8, 21, 43, 0.45);
+}
+.spotlight-card:not(.is-active):hover,
+.spotlight-card:not(.is-active):focus-visible {
+  opacity: 1;
+  border-color: rgba(8, 21, 43, 0.2);
+}
+.spotlight-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  transition: object-position 550ms var(--spotlight-ease);
+}
+.spotlight-card.is-active .spotlight-img {
+  object-position: 50% 28%;
+}
+.spotlight-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: block;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  color: #fff;
+  background: linear-gradient(
+    to top,
+    rgba(8, 21, 43, 0.94) 0%,
+    rgba(8, 21, 43, 0.58) 46%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 300ms var(--spotlight-ease),
+    transform 300ms var(--spotlight-ease);
+}
+.spotlight-card.is-active .spotlight-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 767px) {
+  .spotlight {
+    --spotlight-active: min(78vw, 21.25rem);
+    --spotlight-side: clamp(2.75rem, 13vw, 5rem);
+    --spotlight-overlap: 0.75rem;
+  }
+  .spotlight-stage {
+    height: min(108vw, 30rem);
+  }
+  .spotlight-card {
+    border-radius: 20px;
+  }
+}

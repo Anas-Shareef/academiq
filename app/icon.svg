@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AcademIQ">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#75C9D9" />
+      <stop offset=".35" stop-color="#3E9FD7" />
+      <stop offset=".7" stop-color="#1C6FC2" />
+      <stop offset="1" stop-color="#0443AB" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#08152B" />
+  <g transform="translate(12 12) scale(0.105)">
+    <polygon points="30,0 373,0 373,366 289,366 289,144 109,366 0,366 233,78 30,78" fill="url(#g)" />
+  </g>
+</svg>

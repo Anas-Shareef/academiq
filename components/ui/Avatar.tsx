@@ -1,8 +1,8 @@
-import type { Profile } from "@/lib/data";
+import type { TeamProfile } from "@/lib/leadership";
 const BG = ["#DCEBFA", "#E6E0FA", "#D7F0F3", "#F3E8D8", "#E3EDE0"], SKIN = ["#C9A98C", "#A97C5B", "#E2BFA0", "#8D5F43", "#D2A683"];
-// Generic neutral placeholder — NOT a real person. Pass `photo` in lib/data.ts to replace.
-export default function Avatar({ p, className = "" }: { p: Profile; className?: string }) {
-  if (p.photo) return <img src={p.photo} alt={`${p.name}, ${p.role} of AcademIQ`} className={`object-cover ${className}`} />;
+// Generic neutral placeholder — NOT a real person. Pass `photo` in lib/leadership.ts to replace.
+export default function Avatar({ p, className = "" }: { p: Pick<TeamProfile, "name" | "role" | "variant" | "photo">; className?: string }) {
+  if (p.photo) return <img src={p.photo} alt={`${p.name}, ${p.role} of AcademIQ`} loading="lazy" decoding="async" className={`object-cover ${className}`} />;
   const v = p.variant % 5;
   return (
     <svg viewBox="0 0 200 240" role="img" aria-label={`Placeholder portrait for ${p.name}`} className={className} preserveAspectRatio="xMidYMid slice">
