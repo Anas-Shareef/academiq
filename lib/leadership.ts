@@ -1,7 +1,10 @@
 // Central source of truth for AcademIQ people.
 // Names, positions and areas of responsibility are confirmed from the brief.
-// Portraits and biographies are placeholders until approved content is supplied.
-// To use a real portrait: add the file to /public/team/ and set `photo` to "/team/filename.jpg".
+// Leadership portraits are real, background-removed assets in /public/team/.
+// Core Team portraits remain neutral placeholders until approved photos are supplied.
+
+/** Visual theme applied behind each leadership cut-out. */
+export type PortraitTheme = "founder" | "cyan" | "violet";
 
 export type TeamProfile = {
   id: string;
@@ -11,6 +14,7 @@ export type TeamProfile = {
   bio?: string;
   variant: number;
   photo?: string;
+  theme?: PortraitTheme;
 };
 
 export const LEADERSHIP: TeamProfile[] = [
@@ -20,6 +24,8 @@ export const LEADERSHIP: TeamProfile[] = [
     role: "Founder",
     variant: 0,
     bio: "Sets AcademIQ's vision and overall direction.",
+    theme: "founder",
+    photo: "/team/hisham-abdulla.webp",
   },
   {
     id: "luqman",
@@ -28,6 +34,8 @@ export const LEADERSHIP: TeamProfile[] = [
     area: "Strategy & Development",
     variant: 1,
     bio: "Leads strategy and programme development across AcademIQ.",
+    theme: "cyan",
+    photo: "/team/luqman.webp",
   },
   {
     id: "diyana",
@@ -36,6 +44,8 @@ export const LEADERSHIP: TeamProfile[] = [
     area: "Operations & Management",
     variant: 2,
     bio: "Oversees operations and organisational management across AcademIQ.",
+    theme: "violet",
+    photo: "/team/diyana.webp",
   },
 ];
 

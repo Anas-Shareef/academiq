@@ -118,7 +118,7 @@ export default function SpotlightCarousel({ people }: { people: TeamProfile[] })
               style={{ "--slot": slot } as React.CSSProperties}
             >
               <span aria-hidden className="block h-full w-full">
-                <SpotlightPortrait p={p} active={isActive} />
+                <SpotlightPortrait p={p} priority={i === 0} />
               </span>
               <span className="spotlight-caption">
                 <span className="block text-[11px] font-bold uppercase tracking-[0.22em] text-white/65">

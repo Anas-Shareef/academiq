@@ -1,9 +1,9 @@
-import Avatar from "../ui/Avatar";
 import Badge from "../ui/Badge";
 import Button from "../ui/Button";
 import Reveal from "../ui/Reveal";
 import SectionHead from "../ui/SectionHead";
 import { COFOUNDERS, FOUNDER } from "@/lib/leadership";
+import SpotlightPortrait from "./SpotlightPortrait";
 
 export default function HomepageLeadershipPreview() {
   return (
@@ -21,7 +21,12 @@ export default function HomepageLeadershipPreview() {
         <div className="mt-10 grid gap-5 md:mt-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <article className="grid h-full overflow-hidden rounded-card border border-line bg-ivory sm:grid-cols-2">
-              <Avatar p={FOUNDER} className="aspect-[4/5] h-full w-full sm:aspect-auto" />
+              <div className="relative aspect-[4/5]">
+                <SpotlightPortrait
+                  p={FOUNDER}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 560px"
+                />
+              </div>
               <div className="flex flex-col justify-end p-7 md:p-9">
                 <Badge className="self-start">{FOUNDER.role}</Badge>
                 <h3 className="mt-4 font-display text-3xl font-extrabold tracking-tight">
@@ -36,7 +41,9 @@ export default function HomepageLeadershipPreview() {
             {COFOUNDERS.map((c, i) => (
               <Reveal key={c.id} delay={0.1 + i * 0.08}>
                 <article className="flex h-full items-center gap-5 rounded-card border border-line bg-ivory p-4 pr-6">
-                  <Avatar p={c} className="h-28 w-24 shrink-0 rounded-2xl" />
+                  <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-2xl">
+                    <SpotlightPortrait p={c} compact sizes="96px" />
+                  </div>
                   <div>
                     <Badge tone="line">{c.role}</Badge>
                     <h3 className="mt-2 font-display text-xl font-bold tracking-tight">{c.name}</h3>
@@ -50,11 +57,6 @@ export default function HomepageLeadershipPreview() {
             ))}
           </div>
         </div>
-
-        <p className="mt-6 flex flex-wrap items-center gap-2 text-xs text-mute">
-          <Badge tone="ink">PLACEHOLDER</Badge>
-          <span>Portraits are neutral illustrations; role descriptions are provisional until approved biographies are supplied.</span>
-        </p>
       </div>
     </section>
   );

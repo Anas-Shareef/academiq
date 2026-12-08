@@ -19,7 +19,9 @@
 - Central people data: lib/leadership.ts (LEADERSHIP = Hisham/Luqman/Diyana; CORE_TEAM = Naja/Amna/Shaana/Razi/Anas).
 - About: LeadershipSection (SpotlightCarousel) + CoreTeamSection. Homepage: compact HomepageLeadershipPreview (leaders only, links to /about#leadership).
 - Carousel: active frame genuinely resizes (width 550ms); portraits use object-fit cover and re-crop; neighbours shingle; arrows, dots, keyboard (←/→/Home/End) and swipe; reduced-motion aware. No autoplay.
-- Portraits remain illustrated placeholders (public/team/README.md explains photo drop-in); biographies are role-based placeholders.
+- Portraits are now real: transparent 1000×1250 WebP cut-outs in public/team/ (U²-Net human segmentation + YuNet face alignment), with themed CSS/SVG backgrounds behind them. Homepage preview reuses the same assets; Core Team still uses neutral placeholders. Biographies remain role-based.
+- Portrait layer order: gradient → geometric linework → light/floor → transparent cut-out → corner mark; nothing over the face. `object-fit: cover` re-composes the cut-out as the frame resizes.
+- Asset notes and regeneration details in public/team/README.md; theme metadata (`theme`, `photo`) lives in lib/leadership.ts.
 
 ## Phase update (multi-page build)
 - Routes: / /about /programmes(+[slug]) /opportunities(+[slug]) /events(+[slug]) /fields(+[slug]) /partner /join /contact /privacy /terms. Layout owns MorphNavbar + Footer.
